@@ -1,0 +1,20 @@
+{
+  "name": "comp3334-group",
+  "private": true,
+  "description": "Root workspace scripts for the SecureComm frontend and backend.",
+  "scripts": {
+    "dev:web": "pnpm --dir securecomm-web dev",
+    "dev:api": "pnpm --dir securecomm-api start",
+    "dev": "concurrently \"pnpm run dev:web\" \"pnpm run dev:api\"",
+    "tls:cert": "node scripts/generate-dev-cert.mjs",
+    "dev:web:tls": "cross-env NEXT_PUBLIC_API_BASE_URL=https://localhost:4000/api NEXT_PUBLIC_WS_BASE_URL=wss://localhost:4000/ws pnpm --dir securecomm-web dev --experimental-https --experimental-https-key ../securecomm-api/certs/localhost-key.pem --experimental-https-cert ../securecomm-api/certs/localhost-cert.pem",
+    "dev:api:tls": "cross-env CLIENT_ORIGIN=https://localhost:3000 TLS_ENABLED=true TLS_KEY_PATH=./certs/localhost-key.pem TLS_CERT_PATH=./certs/localhost-cert.pem pnpm --dir securecomm-api dev",
+    "dev:tls": "pnpm run tls:cert && concurrently \"pnpm run dev:web:tls\" \"pnpm run dev:api:tls\"",
+    "install:all": "pnpm --dir securecomm-web install && pnpm --dir securecomm-api install"
+  },
+  "devDependencies": {
+    "concurrently": "^9.2.1",
+    "cross-env": "^10.1.0",
+    "selfsigned": "^5.5.0"
+  }
+}

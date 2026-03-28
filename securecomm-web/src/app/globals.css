@@ -1,0 +1,128 @@
+@import "tailwindcss";
+
+:root {
+  --background: #ffffff;
+  --foreground: #111111;
+  --muted: #5f5f5f;
+  --line: #1f1f1f;
+  --panel: #f7f7f7;
+  --danger: #a61b1b;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-panel: var(--panel);
+  --color-danger: var(--danger);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-geist-sans), Arial, Helvetica, sans-serif;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+button.bg-black,
+button.bg-slate-900,
+a.bg-black,
+a.bg-slate-900 {
+  color: #ffffff;
+}
+
+.page-shell {
+  min-height: 100vh;
+  background: var(--background);
+}
+
+.panel {
+  border: 1px solid var(--line);
+  background: var(--background);
+}
+
+.panel-muted {
+  border: 1px solid var(--line);
+  background: var(--panel);
+}
+
+.section-title {
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.helper-text {
+  color: var(--muted);
+  font-size: 0.92rem;
+}
+
+.mono {
+  font-family: var(--font-geist-mono), "Courier New", monospace;
+}
+
+.status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  border: 1px solid var(--line);
+  padding: 0.2rem 0.55rem;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.data-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1rem;
+}
+
+.table-head {
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.warning-banner {
+  border: 1px solid var(--line);
+  background: var(--panel);
+  padding: 1rem;
+}
+
+.danger-text {
+  color: var(--danger);
+}
+
+.message-scroll {
+  scrollbar-width: thin;
+}
+
+.message-scroll::-webkit-scrollbar {
+  width: 8px;
+}
+
+.message-scroll::-webkit-scrollbar-thumb {
+  background: #d4d4d4;
+}

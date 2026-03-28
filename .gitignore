@@ -1,0 +1,3 @@
+node_modules
+securecomm-api/certs/*.pem
+securecomm-web/.env.local
